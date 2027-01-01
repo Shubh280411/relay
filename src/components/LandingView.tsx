@@ -11,9 +11,12 @@ import {
   EyeOff,
   Link2,
   Lock,
+  Monitor,
+  Smartphone,
   Trash2,
   Video,
 } from 'lucide-react';
+import { APP_DOWNLOADS } from '../lib/downloads';
 import {
   PASSCODE_MAX_LENGTH,
   PASSCODE_MIN_LENGTH,
@@ -214,6 +217,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <a href="#meetings" className="shrink-0 whitespace-nowrap transition-colors hover:text-slate-900 dark:hover:text-white">
               Meetings
             </a>
+            <a href="#download-apps" className="shrink-0 whitespace-nowrap font-semibold text-blue-700 transition-colors hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300">
+              Get App
+            </a>
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
@@ -305,6 +311,43 @@ export const LandingView: React.FC<LandingViewProps> = ({
                     Join
                   </button>
                 </form>
+              </div>
+
+              {/* Native app downloads — front and center on the home page */}
+              <div
+                id="download-apps"
+                className="animate-fade-up-delay-3 mt-6 rounded-2xl border border-slate-200/90 bg-white/75 p-4 shadow-sm dark:border-white/10 dark:bg-[#131a26]/80"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                      Get the Relay app
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      Windows &amp; Android — opens this Relay website directly
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={APP_DOWNLOADS.windows}
+                      download
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:bg-blue-600 dark:hover:bg-blue-500 dark:focus-visible:ring-offset-[#070b14]"
+                    >
+                      <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Windows .exe</span>
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={APP_DOWNLOADS.android}
+                      download
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:border-white/15 dark:bg-[#0f1623] dark:text-slate-100 dark:hover:bg-[#1e2736]"
+                    >
+                      <Smartphone className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                      <span>Android APK</span>
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               </div>
 
               <div className="mt-3">

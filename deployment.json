@@ -1,0 +1,8 @@
+{
+  "serverUrl": "",
+  "downloads": {
+    "androidApk": "https://github.com/Shubh280411/relay/releases/latest/download/Relay-Android.apk",
+    "windowsExe": "https://github.com/Shubh280411/relay/releases/latest/download/Relay-Setup.exe",
+    "windowsPortable": "https://github.com/Shubh280411/relay/releases/latest/download/Relay-Portable.exe"
+  }
+}

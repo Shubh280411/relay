@@ -1,0 +1,12 @@
+{
+  "appId": "com.relay.meetings",
+  "appName": "Relay",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "allowNavigation": [
+      "*"
+    ]
+  },
+  "startPath": "relay-native.html"
+}

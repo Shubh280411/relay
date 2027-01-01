@@ -1,0 +1,48 @@
+name: Build Windows App
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+    paths:
+      - 'electron/**'
+      - 'scripts/configure-shell.mjs'
+      - 'deployment.json'
+      - 'package.json'
+      - 'bun.lock'
+      - 'electron-builder.yml'
+      - '.github/workflows/build-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    env:
+      RELAY_SERVER_URL: ${{ vars.RELAY_SERVER_URL || secrets.APP_URL }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Auto-configure Relay URL & build Windows installer + portable EXE
+        run: |
+          bun run config:shell
+          bun run dist:win
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: relay-windows-exe
+          path: |
+            release/windows/*.exe
+          if-no-files-found: error

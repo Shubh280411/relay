@@ -1,0 +1,42 @@
+name: Release Android APK + Windows EXE
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    uses: ./.github/workflows/build-android-apk.yml
+    secrets: inherit
+
+  windows:
+    uses: ./.github/workflows/build-windows.yml
+    secrets: inherit
+
+  publish:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      # Stable filenames so the homepage download links never change between releases.
+      - name: Prepare stable release asset names
+        run: |
+          mkdir -p release-assets
+          cp artifacts/relay-android.apk release-assets/Relay-Android.apk
+          cp artifacts/Relay-Setup-*.exe release-assets/Relay-Setup.exe
+          cp artifacts/Relay-Portable-*.exe release-assets/Relay-Portable.exe
+
+      - name: Create GitHub Release with APK and EXE
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          fail_on_unmatched_files: true

@@ -1,0 +1,47 @@
+name: Set Relay Website URL
+
+# Run once after deploying the Relay website. This writes deployment.json and
+# sets the GitHub repository homepage, so all Android/Windows apps auto-connect
+# without asking for a URL anywhere.
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Your deployed Relay website URL (e.g. https://relay.yourdomain.com)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-url:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Save URL to deployment.json
+        env:
+          URL: ${{ inputs.url }}
+        run: bun run config:shell "$URL" --save
+
+      - name: Set GitHub repository homepage
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          URL: ${{ inputs.url }}
+        run: gh repo edit --homepage "$URL"
+
+      - name: Commit deployment.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deployment.json
+          git diff --staged --quiet || git commit -m "chore: set Relay website URL"
+          git push

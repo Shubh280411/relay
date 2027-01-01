@@ -1,0 +1,36 @@
+appId: com.relay.desktop
+productName: Relay
+npmRebuild: false
+asar: true
+publish: null
+
+directories:
+  output: release/windows
+
+# The desktop app is a shell around a hosted Relay server; it does not need
+# the web app's React/Firebase dependencies bundled into the installer.
+files:
+  - electron/**/*
+  - package.json
+  - "!node_modules/**/*"
+
+win:
+  icon: electron/assets/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  artifactName: Relay-Setup-${version}.${ext}
+
+portable:
+  artifactName: Relay-Portable-${version}.${ext}

@@ -6,3 +6,11 @@ coverage/
 *.log
 .env*
 !.env.example
+release/
+electron/server-url.json
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
