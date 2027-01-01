@@ -1,0 +1,6 @@
+{
+  "name": "Relay",
+  "description": "Host free 1080p HD video meetings with no 40-minute limit. A browser-based Zoom alternative with guest join, screen sharing, AI notes, and recording.",
+  "requestFramePermissions": ["camera", "microphone", "display-capture"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

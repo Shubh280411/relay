@@ -1,0 +1,241 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile synchronized from Firebase Authentication.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase Auth user ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name shown in meetings."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "User email address (PII, owner-only access)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "SavedMeeting": {
+      "title": "SavedMeeting",
+      "description": "Private cloud library record of a past meeting recap, AI summary, and transcript metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "Room identifier code."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Meeting title."
+        },
+        "durationSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 604800,
+          "description": "Meeting duration in seconds."
+        },
+        "participants": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "description": "List of participant display names."
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "AI summary headline."
+        },
+        "overview": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "AI executive overview."
+        },
+        "keyTakeaways": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "actionItems": {
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "followUpQuestions": {
+          "type": "array",
+          "maxItems": 15,
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "transcriptText": {
+          "type": "string",
+          "maxLength": 50000,
+          "description": "Saved meeting transcript text."
+        },
+        "chatCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "roomId",
+        "title",
+        "durationSec",
+        "participants",
+        "headline",
+        "overview",
+        "keyTakeaways",
+        "decisions",
+        "actionItems",
+        "followUpQuestions",
+        "transcriptText",
+        "chatCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScheduledMeeting": {
+      "title": "ScheduledMeeting",
+      "description": "Cross-device synced scheduled meeting entry owned by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "Room identifier code."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Scheduled meeting title."
+        },
+        "scheduledFor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Scheduled date and time string."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional agenda or meeting notes."
+        },
+        "hasPasscode": {
+          "type": "boolean",
+          "description": "Whether the scheduled room requires a PIN passcode."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "roomId",
+        "title",
+        "scheduledFor",
+        "notes",
+        "hasPasscode",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only private profile document storing email and display name."
+    },
+    "/users/{userId}/meetings/{meetingId}": {
+      "schema": {
+        "$ref": "#/entities/SavedMeeting"
+      },
+      "description": "Owner-only private cloud library of saved meeting summaries, transcripts, and action items."
+    },
+    "/users/{userId}/scheduledMeetings/{meetingId}": {
+      "schema": {
+        "$ref": "#/entities/ScheduledMeeting"
+      },
+      "description": "Owner-only cross-device synced scheduled meetings."
+    }
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Relay — Free Zoom Alternative for HD Video Meetings</title>
+    <meta
+      name="description"
+      content="Host free 1080p HD video meetings with no 40-minute limit. A browser-based Zoom alternative with guest join, screen sharing, AI notes, and recording."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:site_name" content="Relay" />
+    <meta property="og:title" content="Relay — Free Zoom Alternative for HD Video Meetings" />
+    <meta
+      property="og:description"
+      content="Host free 1080p HD video meetings with no 40-minute limit. A browser-based Zoom alternative with guest join, screen sharing, AI notes, and recording."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Relay — Free Zoom Alternative for HD Video Meetings" />
+    <meta
+      name="twitter:description"
+      content="Host free 1080p HD video meetings with no 40-minute limit. A browser-based Zoom alternative with guest join, screen sharing, AI notes, and recording."
+    />
+    <meta name="theme-color" content="#0b0f17" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Relay" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        try {
+          var cleanUrl = window.location.origin + window.location.pathname;
+          var canonical = document.createElement('link');
+          canonical.rel = 'canonical';
+          canonical.href = cleanUrl;
+          document.head.appendChild(canonical);
+          var ogUrl = document.createElement('meta');
+          ogUrl.setAttribute('property', 'og:url');
+          ogUrl.content = cleanUrl;
+          document.head.appendChild(ogUrl);
+          if (window.location.pathname.indexOf('/admin') === 0 || window.location.search.indexOf('admin=') !== -1) {
+            var robots = document.querySelector('meta[name="robots"]');
+            if (robots) robots.setAttribute('content', 'noindex, nofollow');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Relay",
+            "alternateName": "Relay Video Meetings",
+            "applicationCategory": "CommunicationApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires a modern web browser with WebRTC support.",
+            "description": "Host free 1080p HD video meetings with no 40-minute limit. A browser-based Zoom alternative with guest join, screen sharing, AI notes, and recording.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Unlimited meeting duration with no 40-minute cutoff",
+              "Up to 1080p Full HD video at 30 fps",
+              "Up to 200 participants per room",
+              "Zero-friction guest join with just a name",
+              "Screen sharing, annotations, whiteboard, and live polls",
+              "AI meeting summaries, live captions, and shareable recap links",
+              "Local and cloud recording with Google Calendar and .ics sync"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Relay a free Zoom alternative with no time limit?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Relay lets you host 1-on-1 and group HD video meetings directly in your browser with no 40-minute time limit and no paid subscription required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do guests need an account or app install to join?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Guests can join any existing meeting using the room code or invite link by entering only their name (and the passcode if the host protected the room)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Relay support recording, AI notes, and calendar invites?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Hosts can record meetings, generate AI summaries and transcripts, publish shareable recap links, and send Google Calendar or .ics invites with 15-minute reminders."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('relay_theme');
+          var isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
