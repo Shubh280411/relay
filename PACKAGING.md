@@ -45,7 +45,7 @@ those stable latest-release links.
 
 ## Local builds (advanced)
 
-Requires Node/Bun and (for Android) JDK 21 + Android SDK platform 36.
+Requires Node/Bun and (for Android) JDK 21 + Android SDK platform 37.2.
 
 ```bash
 bun install --frozen-lockfile
